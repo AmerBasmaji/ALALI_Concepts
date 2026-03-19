@@ -1,0 +1,79 @@
+/* --- PREMIUM REFINEMENTS --- */
+
+/* 1. Smooth Fade-In Animation for the whole page */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.about-content-wrapper .container > section {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* 2. The "Glass" Bio Block */
+.bio-block {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 45, 98, 0.1);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.bio-block::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px; height: 100%;
+    background: linear-gradient(to bottom, var(--navy), var(--red));
+}
+
+/* 3. Modern Card Hover */
+.pro-card {
+    background: #ffffff;
+    border: 1px solid #eef0f2 !important;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.pro-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 45, 98, 0.08);
+    border-color: var(--navy) !important;
+}
+
+/* 4. Luxury Typography Spacing */
+h1, h2 {
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.lead-text {
+    letter-spacing: 0.2px;
+    word-spacing: 1px;
+}
+
+/* 5. The "Power Strip" (Dark Section) */
+.expertise-dark-box {
+    background: linear-gradient(135deg, #002D62 0%, #001a3a 100%) !important;
+    box-shadow: 0 20px 50px rgba(0, 45, 98, 0.3);
+}
+
+.footer-links {
+    display: block !important;    /* This kills the horizontal row */
+    text-align: left;            /* Aligns them to the left */
+}
+
+.footer-links h4 {
+    margin-bottom: 15px;         /* Space under the title */
+    display: block;
+}
+
+.footer-links a {
+    display: block !important;    /* Each link takes its own full line */
+    margin-bottom: 10px;         /* Space between the links */
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}

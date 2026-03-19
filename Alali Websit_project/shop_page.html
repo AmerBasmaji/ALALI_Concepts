@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | ALALI Concepts Premium Products</title>
+    <link rel="stylesheet" href="shop_style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="shop-site">
+
+<header class="navbar">
+    <div class="container navbar-container">
+        <a href="Home_Page.html" class="logo-group">
+            <img src="images/alali_logo.png" alt="ALALI logo" class="nav-logo">
+            <div class="logo">ALALI <span class="thin">Concepts</span></div>
+        </a>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="Home_Page.html">Home</a></li>
+                <li><a href="shop_page.html" class="active">Shop</a></li>
+                <li><a href="about_page.html">About</a></li>
+                <li><a href="services_page.html">Services</a></li>
+                <li><a href="contact_page.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="Perfume-images">
+    <div class="container text-center">
+        <div class="content">
+            <h1>Premium Products</h1>
+            <p>Discover our curated collection of luxury items</p>
+        </div>
+    </div>
+
+<div class="ticker-shelf">
+    <div class="collection-ticker">
+<div class="loop-images">
+    <!-- First set -->
+    <img src="images/Ital_100ml.jpg">
+    <img src="images/Niche collection 100ml.jpg">
+    <img src="images/VELVET COLLECTONS.jpg">
+    <img src="images/Velvety Perla Nera 80ml.jpg">
+    <img src="images/FUR BLACK.jpg">
+    <img src="images/A-Si 100ml.jpg">
+
+    <!-- DUPLICATE for seamless loop -->
+    <img src="images/Ital_100ml.jpg">
+    <img src="images/Niche collection 100ml.jpg">
+    <img src="images/VELVET COLLECTONS.jpg">
+    <img src="images/Velvety Perla Nera 80ml.jpg">
+    <img src="images/FUR BLACK.jpg">
+    <img src="images/A-Si 100ml.jpg">
+</div>
+    </div>
+</div>
+</section>
+
+    <main class="container">
+        <div class="filter-controls">
+            <label for="sortPrice">Sort by:</label>
+            <select id="sortPrice" onchange="sortProducts()">
+                <option value="default">Featured</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-img"><img src="images\Ital_100ml.jpg" alt="ITAL COLLECTIONS"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>ITAL COLLECTIONS 100ml</h3>
+                <p>The essence of refined Italian perfumery.</p>
+                <div class="price">226€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\Niche collection 100ml.jpg" alt="Niche collection"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>Niche collection 100ml</h3>
+                <p>Niche from ITAL - Pure individuality.</p>
+                <div class="price">226€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\Niche collection 100ml..jpg" alt="Niche collection"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>Niche collection 100ml</h3>
+                <p>Distinct, luxurious, and timeless essence.</p>
+                <div class="price">226€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\VELVET COLLECTONS.jpg" alt="VELVET"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>VELVET COLLECTIONS</h3>
+                <p>Velvety elegance and luxurious charm.</p>
+                <div class="price">220€-229€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\Velvety Perla Nera 80ml.jpg" alt="Perla Nera"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>Velvety Perla Nera 80ml</h3>
+                <p>Refined, chic fragrance in dark elegance.</p>
+                <div class="price">223€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\Velvety Diamante 80ml.jpg" alt="Diamante"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>Velvety Diamante 80ml</h3>
+                <p>Opulent fragrance radiating sophistication.</p>
+                <div class="price">226€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\Velvety Ametista.jpg" alt="Ametista"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>Velvety Ametista</h3>
+                <p>Luxury perfume exuding chic mystery.</p>
+                <div class="price">229€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\Velvety Rubino 80ml.jpg" alt="Rubino"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>Velvety Rubino 80ml</h3>
+                <p>Fiery elegance and velvety allure.</p>
+                <div class="price">226€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\FUR BORDO 100ml.jpg" alt="FUR BORDO"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>FUR BORDO 100ml</h3>
+                <p>For the confident, stylish woman.</p>
+                <div class="price">220€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\FUR BLACK.jpg" alt="FUR BLACK"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>FUR BLACK</h3>
+                <p>Intrigue, glamour, and chic sophistication.</p>
+                <div class="price">220€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\FUR MUSK.jpg" alt="FUR MUSK"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>FUR MUSK</h3>
+                <p>Warm, velvety, irresistible allure.</p>
+                <div class="price">220€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\FUR COLLECTIONS.jpg" alt="FUR COLLECTIONS"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>FUR COLLECTIONS</h3>
+                <p>Timeless elegance and refined femininity.</p>
+                <div class="price">220€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\A-Si 100ml.jpg" alt="A-Si"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>A-Si 100ml</h3>
+                <p>Refinement, confidence, and timeless beauty.</p>
+                <div class="price">100€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\BLACK OPYUM 100ml.jpg" alt="GOOD GIRL"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>GOOD GIRL 100ml</h3>
+                <p>Seductive fragrance igniting confidence.</p>
+                <div class="price">100€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\BOMMSHEL 100ml.jpg" alt="BOMMSHEL"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>BOMMSHEL 100ml</h3>
+                <p>Playful romance—youthful and elegant.</p>
+                <div class="price">100€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\BLACK OPYUM 100ml.jpg" alt="BLACK OPYUM"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>BLACK OPYUM 100ml</h3>
+                <p>Luxury, passion, and modern femininity.</p>
+                <div class="price">100€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\ITAL EXTRA COLLLECTIONS M.jpg" alt="EXTRA M"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>ITAL EXTRA M</h3>
+                <p>Italian power, confidence, and class.</p>
+                <div class="price">65€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\ITAL EXTRA COLLLECTIONS F 50ml.jpg" alt="EXTRA F"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>ITAL EXTRA F 50ml</h3>
+                <p>Inspired by Italy’s beauty and grace.</p>
+                <div class="price">65€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\Rose.jpg" alt="Rose"></div>
+                <div class="product-tag">Diffuseur</div>
+                <h3>Rose</h3>
+                <p>Elegant Rose scent for your space.</p>
+                <div class="price">16€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\ITAL MILANO 100ml.jpg" alt="ITAL MILANO"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>ITAL MILANO 100ml</h3>
+                <p>Inspired by Milan’s refined sophistication.</p>
+                <div class="price">120€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\Bouquet.jpg" alt="Bouquet"></div>
+                <div class="product-tag">Diffuseur</div>
+                <h3>Bouquet</h3>
+                <p>A fresh, continuous floral aroma.</p>
+                <div class="price">16€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images/pineapple.jpg" alt="Pineapple"></div>
+                <div class="product-tag">Diffuseur</div>
+                <h3>Pineapple</h3>
+                <p>Tropical freshness for any room.</p>
+                <div class="price">14€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\ITAL BUTTERFLY 100ml.jpg" alt="BUTTERFLY"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>ITAL BUTTERFLY 100ml</h3>
+                <p>Soft, enchanting and flutters with elegance.</p>
+                <div class="price">120€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\LAVENDER.jpg" alt="LAVENDER"></div>
+                <div class="product-tag">Diffuseur</div>
+                <h3>LAVENDER</h3>
+                <p>Calming sanctuary of style and comfort.</p>
+                <div class="price">14€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images/Diffuseur Parfum.jpg" alt="Diffuseur"></div>
+                <div class="product-tag">Diffuseur</div>
+                <h3>Diffuseur Parfum</h3>
+                <p>Luxurious, velvety fragrance collection.</p>
+                <div class="price">30€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img"><img src="images\ITAL BACCARAT 100ml.jpg" alt="BACCARAT"></div>
+                <div class="product-tag">Perfume</div>
+                <h3>ITAL BACCARAT 100ml</h3>
+                <p>Blending warmth, mystery, and modern allure.</p>
+                <div class="price">120€</div>
+                <a href="contact_page.html" class="btn-buy">Contact for Details</a>
+            </div>
+
+        </div>
+    </main>
+
+<section class="agent-info">
+    <div class="container text-center">
+        <h2>Official Ital Agents</h2>
+        <p>We are proud authorized agents for Ital fragrances in Luxembourg.</p>
+        
+        <div class="ital-box">
+            <img src="images/ital.jpg" class="ital-logo" alt="Ital Logo">
+        </div>
+    </div>
+</section>
+
+<script>
+function sortProducts() {
+    const grid = document.querySelector('.product-grid');
+    const cards = Array.from(grid.querySelectorAll('.product-card'));
+    const sortValue = document.getElementById('sortPrice').value;
+
+    if (sortValue === 'default') {
+        // Optional: Reload the page to reset to original order
+        location.reload(); 
+        return;
+    }
+
+    cards.sort((a, b) => {
+        const getPrice = (el) => {
+            const priceText = el.querySelector('.price').innerText;
+            // Extracts the first number it finds (handles "220€-229€" by picking 220)
+            const match = priceText.match(/\d+/);
+            return match ? parseFloat(match[0]) : 0;
+        };
+
+        const priceA = getPrice(a);
+        const priceB = getPrice(b);
+
+        return sortValue === 'low-high' ? priceA - priceB : priceB - priceA;
+    });
+
+    // Re-render the cards in new order
+    grid.innerHTML = '';
+    cards.forEach(card => grid.appendChild(card));
+}
+</script>
+
+</body>
+</html>

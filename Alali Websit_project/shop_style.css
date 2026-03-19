@@ -1,0 +1,743 @@
+/* --- 1. CORE SETUP & BACKGROUND --- */
+:root {
+    --navy: #002d62;
+    --navy-dark: #001a3a;
+    --navy-light: #1a3f7a;
+    --red: #c41230;
+    --red-light: #e63e4a;
+    --white: #ffffff;
+    --off-white: #f8fafc;
+    --light-gray: #f1f4f8;
+    --medium-gray: #e2e8f0;
+    --dark-gray: #2d3748;
+    --gold: #c5a572;
+    --gold-light: #d4b68a;
+    --shadow-sm: 0 4px 12px rgba(0, 45, 98, 0.08);
+    --shadow-md: 0 8px 24px rgba(0, 45, 98, 0.12);
+    --shadow-lg: 0 20px 40px rgba(0, 45, 98, 0.16);
+    --shadow-hover: 0 30px 50px rgba(196, 18, 48, 0.15);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --transition-slow: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.shop-site {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #eef2f6 100%);
+    overflow-x: hidden;
+    color: var(--dark-gray);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- 2. NAVBAR WITH ANIMATION --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+    transition: var(--transition);
+    border-bottom: 1px solid rgba(0, 45, 98, 0.1);
+}
+
+.navbar.scrolled {
+    padding: 8px 0;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 25px rgba(0, 45, 98, 0.1);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-group::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.logo-group:hover::after {
+    transform: translateX(100%);
+}
+
+.nav-logo { 
+    height: 45px; 
+    width: auto;
+    transition: var(--transition);
+}
+
+.logo-group:hover .nav-logo {
+    transform: rotate(-2deg) scale(1.05);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--navy);
+    position: relative;
+}
+
+.logo .thin { 
+    font-weight: 400;
+    color: var(--dark-gray);
+    opacity: 0.8;
+}
+
+.nav-links ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-links a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(196, 18, 48, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.nav-links a:hover {
+    width: 50px;
+    height: 50px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--red);
+    background: rgba(196, 18, 48, 0.05);
+}
+
+/* --- 3. HERO SECTION WITH PARALLAX --- */
+.Perfume-images {
+    padding: 140px 0 40px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,45,98,0.02) 0%, rgba(196,18,48,0.02) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.Perfume-images::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(197,165,114,0.03) 0%, transparent 70%);
+    animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.Perfume-images h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin-bottom: 15px;
+    color: var(--navy);
+    animation: fadeInUp 0.8s ease;
+    position: relative;
+}
+
+.Perfume-images h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--navy), var(--red), var(--gold));
+    border-radius: 3px;
+}
+
+.Perfume-images p {
+    font-size: 1.2rem;
+    color: var(--dark-gray);
+    max-width: 600px;
+    margin: 30px auto 0;
+    animation: fadeInUp 0.8s ease 0.2s both;
+    position: relative;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- 4. INFINITE TICKER WITH SEAMLESS LOOP --- */
+.ticker-shelf {
+    width: 95%;
+    max-width: 1300px;
+    margin: 50px auto;
+    overflow: hidden;
+    padding: 25px 0;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+}
+
+.ticker-shelf::before,
+.ticker-shelf::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ticker-shelf::before {
+    left: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+}
+
+.ticker-shelf::after {
+    right: 0;
+    background: linear-gradient(-90deg, rgba(255,255,255,0.9), transparent);
+}
+
+.collection-ticker {
+    overflow: hidden;
+    width: 100%;
+}
+
+.loop-images {
+    display: flex;
+    width: fit-content;
+    animation: scrollSeamless 30s linear infinite;
+}
+
+.loop-images:hover {
+    animation-play-state: paused;
+}
+
+.loop-images img {
+    height: 120px;
+    width: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    user-select: none;
+    margin: 0 25px; /* Space between images */
+    flex-shrink: 0; /* Prevent images from shrinking */
+}
+
+.loop-images img:hover {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Keyframes for seamless horizontal scrolling */
+@keyframes scrollSeamless {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* This moves left by exactly half the total width 
+           since we have duplicated images */
+        transform: translateX(-50%);
+    }
+}
+
+/* --- 5. FILTER CONTROLS --- */
+.filter-controls {
+    max-width: 1200px;
+    margin: 40px auto 20px;
+    padding: 0 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-controls label {
+    font-weight: 500;
+    color: var(--navy);
+    font-size: 0.95rem;
+}
+
+.filter-controls select {
+    padding: 10px 25px 10px 15px;
+    border: 2px solid var(--medium-gray);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+    background: var(--white);
+    cursor: pointer;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23002d62' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.filter-controls select:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-controls select:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(196, 18, 48, 0.1);
+}
+
+/* --- 6. PRODUCT GRID & CARDS WITH STAGGER ANIMATION --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+    padding: 40px 24px 80px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-slow);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: cardFadeIn 0.6s ease forwards;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* Stagger animation for cards */
+.product-card:nth-child(1) { animation-delay: 0.1s; }
+.product-card:nth-child(2) { animation-delay: 0.2s; }
+.product-card:nth-child(3) { animation-delay: 0.3s; }
+.product-card:nth-child(4) { animation-delay: 0.4s; }
+.product-card:nth-child(5) { animation-delay: 0.5s; }
+.product-card:nth-child(6) { animation-delay: 0.6s; }
+.product-card:nth-child(7) { animation-delay: 0.7s; }
+.product-card:nth-child(8) { animation-delay: 0.8s; }
+.product-card:nth-child(9) { animation-delay: 0.9s; }
+.product-card:nth-child(10) { animation-delay: 1s; }
+/* Continue for more cards */
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--navy), var(--red), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.6s ease;
+    transform-origin: left;
+}
+
+.product-card:hover::before {
+    transform: scaleX(1);
+}
+
+.product-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(197,165,114,0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+}
+
+.product-card:hover::after {
+    opacity: 1;
+}
+
+.product-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+
+.product-img {
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--off-white), var(--light-gray));
+    padding: 30px;
+}
+
+.product-img img { 
+    max-width: 100%; 
+    max-height: 220px; 
+    object-fit: contain;
+    transition: var(--transition-slow);
+    transform: scale(1);
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.1);
+}
+
+.product-tag {
+    display: inline-block;
+    padding: 6px 15px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+    color: var(--white);
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    transform: translateY(0);
+    transition: var(--transition);
+}
+
+.product-card:hover .product-tag {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,45,98,0.3);
+}
+
+.product-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.product-card p {
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+    margin-bottom: 20px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.price { 
+    font-size: 1.8rem; 
+    font-weight: 700; 
+    color: var(--red);
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+
+.btn-buy {
+    background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+    color: var(--white) !important;
+    padding: 16px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: block;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    border: none;
+    letter-spacing: 0.5px;
+    z-index: 1;
+}
+
+.btn-buy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+.btn-buy:hover::before {
+    left: 100%;
+}
+
+.btn-buy:hover { 
+    background: linear-gradient(135deg, var(--red), #a00e2a);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(196,18,48,0.4);
+}
+
+.btn-buy:active {
+    transform: translateY(-1px);
+}
+
+/* --- 7. AGENT INFO SECTION WITH PARALLAX --- */
+.agent-info {
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.agent-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+    opacity: 0.1;
+    animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+    from { transform: translate(0, 0); }
+    to { transform: translate(30px, 30px); }
+}
+
+.agent-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--white);
+    margin-bottom: 15px;
+    position: relative;
+    animation: fadeInUp 0.8s ease;
+}
+
+.agent-info h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--white));
+    border-radius: 3px;
+}
+
+.agent-info p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.9);
+    max-width: 600px;
+    margin: 30px auto 40px;
+    position: relative;
+}
+
+.ital-box {
+    margin: 50px auto;
+    max-width: 350px;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.ital-logo { 
+    width: 100%;
+    height: auto; 
+    border-radius: 20px; 
+    display: inline-block; 
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition-slow);
+    border: 3px solid rgba(255,255,255,0.2);
+}
+
+.ital-logo:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+    border-color: var(--gold);
+}
+
+/* --- 8. SCROLL ANIMATIONS --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- 9. RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+    .Perfume-images h1 { font-size: 3rem; }
+    .loop-images img { height: 100px; }
+    .product-grid { gap: 30px; }
+}
+
+@media (max-width: 768px) {
+    .navbar-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .Perfume-images h1 { font-size: 2.5rem; }
+    .Perfume-images { padding: 180px 0 40px; }
+    
+    .loop-images img { height: 80px; margin: 0 20px; }
+    
+    .filter-controls {
+        justify-content: center;
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        padding: 30px 20px;
+    }
+    
+    .agent-info h2 { font-size: 2.2rem; }
+    .agent-info p { font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .Perfume-images h1 { font-size: 2rem; }
+    
+    .ticker-shelf {
+        width: 100%;
+        border-radius: 0;
+    }
+    
+    .loop-images img { 
+        height: 60px; 
+        margin: 0 15px;
+    }
+    
+    .product-card {
+        padding: 20px;
+    }
+    
+    .product-img img { max-height: 180px; }
+    
+    .price { font-size: 1.5rem; }
+    
+    .btn-buy {
+        padding: 14px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* --- 10. LOADING ANIMATION --- */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--navy);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
